@@ -14,10 +14,11 @@
 </ul>
 
 <h2>Google Calendar</h2>
-<p>If you connect Google Calendar, Ethos requests two permissions and nothing more:</p>
+<p>If you connect Google Calendar, Ethos requests these permissions and nothing more:</p>
 <ul>
-<li><code>calendar.events.freebusy</code>: the start and end times of busy periods on your calendars, for the next 14 days. Ethos does not receive event titles, descriptions, locations or attendees.</li>
-<li><code>calendar.app.created</code>: create one secondary calendar named "Ethos" and add, move or delete routine blocks in it, only after you confirm each change in the app. Ethos cannot read or change any other calendar or event.</li>
+<li><code>calendar.events.freebusy</code>: the start and end times of busy periods on the calendars you choose to check, for the next 14 days. For these calendars Ethos does not receive event titles, descriptions, locations or attendees.</li>
+<li><code>calendar.app.created</code>: create one secondary calendar named "Ethos" and add, move or delete routine blocks in it, only after you confirm each change in the app. Ethos never changes any other calendar or event.</li>
+<li><code>calendar.events.readonly</code> (optional): read event titles and times, but <strong>only for calendars you mark "Read details"</strong> in the app (for example a university timetable shared with your account), so Ethos can recognise classes, exams and deadlines. Ethos stores the title, start, end and a short tag (exam, class or deadline); it does not store descriptions, locations or attendees. All other calendars stay busy-times only. You can switch a calendar back to busy-only or remove it at any time, which deletes its stored titles at the next refresh.</li>
 </ul>
 <p>We use this data only to plan your routines and reminders around your schedule and to show your routine blocks in your calendar. Busy periods are refreshed about every 15 minutes and older periods are removed as your calendar changes. Google sign-in tokens are stored encrypted (Supabase Vault) and are deleted when you disconnect.</p>
 <p><strong>Limited use.</strong> Ethos's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not sell this data, use it for advertising, or use it to train general-purpose AI models, and no person reads it except to fix a problem you ask us about or where the law requires it.</p>
